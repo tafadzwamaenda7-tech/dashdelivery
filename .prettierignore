@@ -4,5 +4,8 @@ dist
 .vinxi
 pnpm-lock.yaml
 package-lock.json
-bun.lock
 routeTree.gen.ts
+
+# Verbatim copies of the live site's markup and stylesheet, kept byte-for-byte as the parity spec.
+tools/parity/reference
+tools/parity/out

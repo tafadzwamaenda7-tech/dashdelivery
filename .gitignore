@@ -30,3 +30,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Screenshots and diff maps produced by tools/parity/capture.sh. Regenerate on demand.
+tools/parity/out/

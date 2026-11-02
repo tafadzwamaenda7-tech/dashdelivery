@@ -11,8 +11,15 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { LOGO_SRC } from "../components/site-chrome";
+import { SITE_TITLE } from "../lib/seo";
 
+/**
+ * The 404 and error screens have no counterpart on dashdelivery.co.zw — the deployed site has no
+ * route for an unknown path or a failed render — so they are ours to design. They use the semantic
+ * tokens from `styles.css` rather than the literal hex classes the marketing pages carry, because
+ * there is no markup to match.
+ */
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -36,10 +43,10 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
   const router = useRouter();
+
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -75,19 +82,32 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    // Shared defaults only; the three marketing routes replace the page-specific tags through
+    // pageSeo(), and the router keeps the deepest match when a tag is declared twice.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Falls Runner — Deliveries in Victoria Falls" },
-      { name: "description", content: "Groceries, parcels, pharmacy and errand deliveries in Victoria Falls from $3." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      // Matches the nav bar and footer, which is what the mobile browser chrome sits on.
+      { name: "theme-color", content: "#1a3c2f" },
+      { title: SITE_TITLE },
+      {
+        name: "description",
+        content:
+          "Fast & reliable deliveries in Victoria Falls. Food, groceries, parcels and errands delivered daily from just $3. Get a quote on WhatsApp in minutes.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
+      // The site icon is the Dash Deliver logo from the nav bar and footer. public/favicon.ico is
+      // that same image re-encoded at icon sizes, for browsers that request it directly.
+      { rel: "icon", type: "image/jpeg", href: LOGO_SRC },
+      { rel: "apple-touch-icon", href: LOGO_SRC },
     ],
   }),
   shellComponent: RootShell,
@@ -98,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <head>
         <HeadContent />
       </head>

@@ -1,0 +1,12 @@
+# Every text file is stored and checked out with LF. Windows clones default to
+# core.autocrlf=true, which rewrites the working tree to CRLF and then makes
+# Prettier report every line in the project as a change.
+* text=auto eol=lf
+
+# The site's image assets must never go through text conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.webp binary
+*.svg text eol=lf

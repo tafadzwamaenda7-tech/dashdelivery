@@ -1,223 +1,521 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import hero from "@/assets/hero.jpg";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  SolidIcon,
+  SOLID_ICON_PATHS,
+  StarIcon,
+  SiteChrome,
+  WHATSAPP_LINK,
+  WaIcon,
+} from "@/components/site-chrome";
+import { localBusinessLd, pageSeo, SITE_TITLE } from "@/lib/seo";
+
+const HERO_IMAGE = "/0ff5745afb39635c4a9de146da52ccf9.jpg";
+const HERO_IMAGE_ALT = "Victoria Falls";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Falls Runner — Fast Deliveries in Victoria Falls" },
-      { name: "description", content: "Groceries, parcels, pharmacy runs and errands delivered across Victoria Falls from $3. Book on WhatsApp." },
-      { property: "og:title", content: "Falls Runner — Fast Deliveries in Victoria Falls" },
-      { property: "og:description", content: "Groceries, parcels and errands delivered from $3. Book on WhatsApp." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    ...pageSeo({
+      path: "/",
+      title: SITE_TITLE,
+      ogTitle: SITE_TITLE,
+      description:
+        "Fast & reliable deliveries in Victoria Falls. Food, groceries, parcels and errands delivered daily from just $3. Get a quote on WhatsApp in minutes.",
+      ogDescription:
+        "Food, groceries, parcels and errands delivered daily across Victoria Falls from just $3.",
+      image: { src: HERO_IMAGE, alt: HERO_IMAGE_ALT, width: 736, height: 981 },
+    }),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusinessLd) }],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-const WA = "263770000000";
-const wa = (msg: string) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+/** Audience labels the site stamps on its testimonial and service cards, each with its own colour. */
+type AudienceTag = "Local" | "Tourist" | "Business";
 
-const testimonials = [
-  { icon: "🦓", tag: "Tourist", text: "Our lodge fridge was stocked before we even got back from the rainforest walk. Brilliant." },
-  { icon: "🏡", tag: "Local", text: "I hand over my weekly errands and get my Saturdays back. Never late, always friendly." },
-  { icon: "🏢", tag: "Business", text: "Contracts and supplies move between our offices safely and same day. Our default runner." },
-];
-
-const benefits = [
-  { t: "Know the town", d: "Every street, lodge and shop in Vic Falls" },
-  { t: "Quick turnaround", d: "Most tasks done the same day" },
-  { t: "Honest prices", d: "Deliveries from just $3, quoted upfront" },
-  { t: "Done by hand", d: "We personally handle each order" },
-];
-
-const services = [
-  { i: "🛒", tag: "Local", t: "Grocery Delivery", d: "Your shopping list picked, packed and brought home.", f: ["We shop for you", "Hand-picked fresh produce", "Same-day slots", "Dietary needs respected"] },
-  { i: "✈️", tag: "Tourist", t: "Airport & Transfers", d: "Pickups, drop-offs and luggage help from VFA.", f: ["Arrivals meet & greet", "Help with bags", "Hotel & lodge transfers", "We track your flight"] },
-  { i: "🏦", tag: "Local", t: "Bills & Errands", d: "Queues, payments and paperwork handled for you.", f: ["ZESA & council bills", "Bank runs", "Form submissions", "Parcel collections"] },
-  { i: "📦", tag: "Business", t: "Documents & Parcels", d: "Secure, quick movement of important items.", f: ["Discreet handling", "Express option", "Live updates", "Monthly business accounts"] },
-  { i: "💊", tag: "Local", t: "Pharmacy Runs", d: "Medicines and health items collected fast.", f: ["Script collection", "Medical supplies", "Urgent runs", "After-hours on request"] },
-  { i: "⭐", tag: "Tourist", t: "Custom Requests", d: "Anything else? Tell us and we'll make it happen.", f: ["Unusual requests welcome", "Flexible timing", "One-on-one service", "Multiple stops"] },
-];
-
-const steps = [
-  { n: "01", t: "Send a message", d: "Tell us on WhatsApp what you need and where." },
-  { n: "02", t: "Get your quote", d: "We reply with a clear price and time estimate." },
-  { n: "03", t: "Sit back", d: "We get it done and keep you updated along the way." },
-];
-
-const faqs = [
-  { q: "Do you cover all of Victoria Falls?", a: "Yes — all suburbs, lodges and hotels in town, plus nearby areas on request." },
-  { q: "How quickly can you deliver?", a: "Most in-town deliveries arrive within 1–2 hours, depending on the task." },
-  { q: "Are there hidden fees?", a: "No. You get one clear quote before we start. Shop items are billed at receipt price." },
-  { q: "What can you deliver?", a: "Food, groceries, medicines, documents, parcels and most everyday items." },
-  { q: "How do I pay?", a: "Cash on delivery, EcoCash or bank transfer — whatever suits you." },
-];
-
-function WaIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
-      <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
-    </svg>
-  );
+interface Testimonial {
+  icon: string;
+  tag: AudienceTag;
+  /** Quote split around `accent`, which renders as a link to /services. */
+  before: string;
+  accent: string;
+  after: string;
 }
 
-function Title({ a, b, sub, light }: { a: string; b: string; sub?: string; light?: boolean }) {
-  return (
-    <div className="mx-auto mb-14 max-w-3xl text-center">
-      <h2 className={`font-display text-4xl font-bold md:text-5xl ${light ? "text-background" : "text-forest"}`}>
-        {a} <span className="text-gold">{b}</span>
-      </h2>
-      {sub && <p className={`mt-4 text-lg ${light ? "text-background/80" : "text-muted-foreground"}`}>{sub}</p>}
-    </div>
-  );
+interface ServiceOffer {
+  icon: string;
+  tag: AudienceTag;
+  title: string;
+  description: string;
+  features: string[];
 }
 
-function Index() {
-  const [open, setOpen] = useState<number | null>(0);
-  const [menu, setMenu] = useState(false);
-  const nav = [["Home", "#home"], ["Services", "#services"], ["About Us", "#about"]];
+const TESTIMONIALS: Testimonial[] = [
+  {
+    icon: "🦓",
+    tag: "Tourist",
+    before: "Dash Delivery helped us get ",
+    accent: "groceries and essentials",
+    after: " right to our lodge — fast and reliable!",
+  },
+  {
+    icon: "🏡",
+    tag: "Local",
+    before: "We save hours every week by letting ",
+    accent: "Dash Delivery handle errands",
+    after: ". Always on time and professional.",
+  },
+  {
+    icon: "🏢",
+    tag: "Business",
+    before: "Our documents and supplies arrive safely and on time — ",
+    accent: "Dash Delivery is our go-to runner",
+    after: " for Victoria Falls business.",
+  },
+];
+
+const BENEFITS = [
+  {
+    icon: SOLID_ICON_PATHS.mapPin,
+    title: "Local Expertise",
+    description: "We understand the city and its needs",
+  },
+  {
+    icon: SOLID_ICON_PATHS.refresh,
+    title: "Fast & Reliable",
+    description: "Tasks handled efficiently, on time",
+  },
+  {
+    icon: SOLID_ICON_PATHS.dollar,
+    title: "Transparent Pricing",
+    description: "Clear rates starting from $3 per delivery",
+  },
+  {
+    icon: SOLID_ICON_PATHS.star,
+    title: "Personal Touch",
+    description: "Every delivery handled personally by us",
+  },
+];
+
+const SERVICES: ServiceOffer[] = [
+  {
+    icon: "🛒",
+    tag: "Local",
+    title: "Grocery Delivery",
+    description: "Fresh groceries and household essentials delivered to your door.",
+    features: [
+      "Personal shopping service",
+      "Fresh produce selection",
+      "Same-day delivery available",
+      "Special dietary requests accommodated",
+    ],
+  },
+  {
+    icon: "✈️",
+    tag: "Tourist",
+    title: "Airport & Transfers",
+    description:
+      "Reliable airport pickups, transfers, and luggage handling. Premium service with professional meet & greet.",
+    features: [
+      "Meet & greet service",
+      "Luggage assistance",
+      "Hotel transfers",
+      "Flight coordination",
+    ],
+  },
+  {
+    icon: "🏦",
+    tag: "Local",
+    title: "Bill & Errand Runs",
+    description: "Handle payments, documents, and essential daily tasks.",
+    features: [
+      "Utility bill payments",
+      "Bank deposits & withdrawals",
+      "Document submissions",
+      "Package collections",
+    ],
+  },
+  {
+    icon: "📦",
+    tag: "Business",
+    title: "Document & Package Delivery",
+    description: "Secure, fast delivery of important items and documents.",
+    features: [
+      "Confidential handling",
+      "Express delivery options",
+      "Tracking available",
+      "Corporate accounts",
+    ],
+  },
+  {
+    icon: "💊",
+    tag: "Local",
+    title: "Pharmacy & Medical Runs",
+    description: "Prompt pickup of medicines and health essentials.",
+    features: [
+      "Prescription delivery",
+      "Medical supplies pickup",
+      "Urgent requests handled",
+      "24/7 emergency support",
+    ],
+  },
+  {
+    icon: "⭐",
+    tag: "Tourist",
+    title: "Custom Requests",
+    description: "Personalized services tailored to your specific needs.",
+    features: [
+      "Special requests accommodated",
+      "Flexible scheduling",
+      "Personalized service",
+      "Multi-stop coordination",
+    ],
+  },
+];
+
+const TAG_STYLES: Record<AudienceTag, string> = {
+  Local: "bg-green-50 text-green-700 border-green-100",
+  Tourist: "bg-blue-50 text-blue-700 border-blue-100",
+  Business: "bg-amber-50 text-amber-700 border-amber-100",
+};
+
+const STEPS = [
+  {
+    number: "01",
+    title: "Submit Request",
+    description: "Message us on WhatsApp with your requirements",
+  },
+  {
+    number: "02",
+    title: "Instant Quote",
+    description: "Receive a transparent price and time estimate for your task.",
+  },
+  {
+    number: "03",
+    title: "Swift Delivery",
+    description: "Relax as your task is handled professionally and personally.",
+  },
+];
+
+const FAQS = [
+  {
+    question: "Can you deliver to all areas of Victoria Falls?",
+    answer:
+      "Yes, we cover the main town and surrounding suburbs. If you're unsure about your specific location, just message us on WhatsApp and we'll confirm availability.",
+  },
+  {
+    question: "How fast can I get a delivery?",
+    answer:
+      "Standard deliveries are completed daily; urgent tasks can be handled immediately upon request. Contact us on WhatsApp with your specific needs and timing.",
+  },
+  {
+    question: "Are there additional fees?",
+    answer:
+      "No hidden charges — pricing starts from $3, fully transparent. We'll always quote you the exact price before proceeding with any delivery.",
+  },
+  {
+    question: "What types of items do you deliver?",
+    answer:
+      "We handle groceries, parcels, documents, pharmacy items, bill payments, and various errands. If you have specific requirements, just ask — we're flexible and here to help.",
+  },
+  {
+    question: "How do I pay for deliveries?",
+    answer:
+      "We accept cash, mobile money transfers, and bank transfers. Payment arrangements are discussed and confirmed before each delivery for your convenience.",
+  },
+];
+
+function Hero() {
+  const navigate = useNavigate();
 
   return (
-    <div className="font-sans text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 bg-forest/90 backdrop-blur">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#home" className="flex items-center gap-3 text-lg font-bold text-background">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-gold text-forest">FR</span>
-            Falls Runner
-          </a>
-          <nav className="hidden gap-10 md:flex">
-            {nav.map(([l, h]) => (
-              <a key={h} href={h} className="font-medium text-background/80 transition hover:text-gold">{l}</a>
-            ))}
-          </nav>
-          <a href={wa("Hi Falls Runner!")} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-full bg-whatsapp px-5 py-2 font-semibold text-background md:flex">
-            <WaIcon /> WhatsApp
-          </a>
-          <button onClick={() => setMenu(!menu)} className="text-2xl text-background md:hidden" aria-label="Menu">☰</button>
-        </div>
-        {menu && (
-          <div className="flex flex-col gap-4 px-6 pb-6 md:hidden">
-            {nav.map(([l, h]) => <a key={h} href={h} onClick={() => setMenu(false)} className="text-background">{l}</a>)}
-            <a href={wa("Hi Falls Runner!")} className="rounded-full bg-whatsapp px-5 py-2 text-center font-semibold text-background">WhatsApp</a>
-          </div>
-        )}
-      </header>
-
-      <section id="home" className="relative flex min-h-screen items-center">
-        <img src={hero} alt="Victoria Falls with a rainbow" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-forest/60" />
-        <div className="relative mx-auto max-w-4xl px-6 pt-20">
-          <h1 className="font-display text-5xl font-bold leading-tight text-background md:text-7xl">
-            Quick, Dependable <span className="text-gold">Deliveries</span> across Victoria Falls
+    <section className="relative h-screen md:h-[80vh] flex items-center justify-start overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-full z-0">
+        <img src={HERO_IMAGE} alt={HERO_IMAGE_ALT} className="w-full h-full object-cover" />
+      </div>
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-[rgba(26,60,47,0.7)] to-[rgba(26,60,47,0.4)] z-10"></div>
+      <div className="absolute top-0 left-0 w-full h-full z-10 pointer-events-none">
+        {/* The live page tags these decorative blobs `mist-particle`, but its stylesheet has no
+            rule for that name — every visible effect comes from the Tailwind utilities beside it.
+            We keep the class so the markup still reads like dashdelivery.co.zw; the same applies
+            to `bg-dashed` below and to `scroll-animate` and `carousel-transform` on /services.
+            Removing them changes nothing on screen. */}
+        <div className="mist-particle absolute top-20 left-10 w-32 h-32 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
+        <div className="mist-particle absolute top-40 right-20 w-48 h-48 bg-white/3 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        <div className="mist-particle absolute bottom-20 left-1/3 w-40 h-40 bg-white/4 rounded-full blur-3xl animate-pulse delay-2000"></div>
+      </div>
+      <div className="relative z-20 container mx-auto px-6 text-white max-w-4xl">
+        <div className="space-y-4 md:space-y-6">
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            Fast &amp; Reliable <span className="text-[#d4af37]">Deliveries</span> in Victoria Falls
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-background/90">
-            Meals, groceries, parcels and errands — <b>run every day by our own team</b>, from only <b className="text-gold">$3 a delivery</b>. Living here or just passing through, we get your things to you on time.
+          <p className="text-base md:text-lg text-white/95 leading-relaxed max-w-2xl">
+            Food, groceries, parcels, and errands —{" "}
+            <strong>delivered daily and personally handled by us</strong>, starting from just{" "}
+            <strong className="text-[#d4af37]">$3 per delivery</strong>. Whether you&apos;re a
+            resident or visiting, we make sure your essentials reach you on time.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href={wa("Hi! I'd like to book a delivery.")} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-whatsapp px-8 py-4 font-semibold text-background shadow-lg transition hover:scale-105">
-              <WaIcon /> Book Your Delivery
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-2 md:pt-4">
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#25D366] hover:bg-[#128C7E] text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-xl inline-flex items-center justify-center gap-2 md:gap-3 text-sm md:text-base"
+            >
+              <WaIcon size={20} variant="alt" />
+              Book Your Delivery
             </a>
-            <a href="#services" className="rounded-full border border-background/40 bg-background/10 px-8 py-4 font-semibold text-background backdrop-blur transition hover:bg-background/20">
-              › View Services
-            </a>
+            <button
+              type="button"
+              onClick={() => {
+                void navigate({ to: "/services" });
+                // The scroll target lives on the route we are jumping to, so it cannot be read in
+                // this tick. One frame lets the navigation commit the new page, the second lets the
+                // browser lay it out before scrollIntoView measures it.
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => {
+                    document
+                      .getElementById("services-offered")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  });
+                });
+              }}
+              className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white px-6 md:px-8 py-3 md:py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 border border-white/30 inline-flex items-center justify-center gap-2 md:gap-3 text-sm md:text-base"
+            >
+              <ChevronRightIcon size={20} />
+              View Services
+            </button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="px-6 py-24">
-        <Title a="Loved by Victoria Falls" b="Locals & Guests" sub="What our customers say" />
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <div key={t.tag} className="rounded-2xl border bg-cream p-8 shadow-sm">
-              <div className="mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-gold">
-                <span className="text-3xl">{t.icon}</span>{t.tag}
+function Testimonials() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            Trusted by Victoria Falls{" "}
+            <span className="text-[#d4af37]">Residents &amp; Visitors</span>
+          </h2>
+          <p className="text-gray-600 text-lg">Real experiences from our valued clients</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {TESTIMONIALS.map((testimonial) => (
+            <div
+              key={testimonial.tag}
+              className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-3xl">{testimonial.icon}</span>
+                <span className="text-[#d4af37] font-bold uppercase tracking-widest text-sm">
+                  {testimonial.tag}
+                </span>
               </div>
-              <p className="italic text-forest">"{t.text}"</p>
-              <div className="mt-4 text-gold">★★★★★</div>
+              <p className="text-[#1a3c2f] italic mb-4">
+                &quot;{testimonial.before}
+                {/* Plain <a> rather than the router's <Link>, in both this quote and the "Request
+                    this service" link below: dashdelivery.co.zw renders bare anchors here, so
+                    clicking reloads the document instead of swapping routes. */}
+                <a className="text-[#d4af37] hover:underline" href="/services">
+                  {testimonial.accent}
+                </a>
+                {testimonial.after}&quot;
+              </p>
+              <div className="flex items-center gap-1">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <StarIcon key={index} size={16} />
+                ))}
+              </div>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section id="about" className="bg-forest px-6 py-24">
-        <Title light a="Why Vic Falls Picks" b="Falls Runner" sub="The things that set us apart" />
-        <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((b, i) => (
-            <div key={b.t} className="rounded-2xl border border-background/10 bg-background/5 p-8 text-center">
-              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-gold font-display text-xl font-bold text-forest">{i + 1}</div>
-              <h3 className="text-xl font-semibold text-background">{b.t}</h3>
-              <p className="mt-2 text-background/70">{b.d}</p>
+function WhyChoose() {
+  return (
+    <section className="py-20 bg-[#fdfaf3]">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            Why Victoria Falls <span className="text-[#d4af37]">Chooses</span> Dash Delivery
+          </h2>
+          <p className="text-gray-600 text-lg">Benefits that make a difference</p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {BENEFITS.map((benefit) => (
+            <div key={benefit.title} className="text-center">
+              <div className="w-16 h-16 bg-[#d4af37]/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <SolidIcon d={benefit.icon} size={32} />
+              </div>
+              <h3 className="font-bold text-[#1a3c2f] mb-2">{benefit.title}</h3>
+              <p className="text-gray-600 text-sm">{benefit.description}</p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section id="services" className="px-6 py-24">
-        <Title a="Services Built for" b="Victoria Falls" sub="Resident or visitor, we know the town and tailor every run to you." />
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <div key={s.t} className="flex flex-col rounded-2xl border bg-card p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="flex items-center justify-between">
-                <span className="text-4xl">{s.i}</span>
-                <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold">{s.tag}</span>
+function Services() {
+  return (
+    <section className="py-24 bg-white relative">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            Tailored Services for <span className="text-[#d4af37]">Victoria Falls</span>
+          </h2>
+          <p className="text-gray-600 max-w-xl mx-auto">
+            Whether you live here or are just visiting, I understand the local landscape to provide
+            exactly what you need.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {SERVICES.map((service) => (
+            <div
+              key={service.title}
+              className="group bg-[#fdfaf3] p-10 rounded-[2rem] border border-[#1a3c2f]/5 hover:border-[#d4af37]/30 transition-all duration-500 hover:shadow-2xl flex flex-col h-full relative overflow-hidden"
+            >
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#d4af37]/5 rounded-full transition-transform group-hover:scale-150"></div>
+              <div className="mb-8 flex items-center justify-between">
+                <span className="text-5xl">{service.icon}</span>
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${TAG_STYLES[service.tag]}`}
+                >
+                  {service.tag}
+                </span>
               </div>
-              <h3 className="mt-5 font-display text-2xl font-bold text-forest">{s.t}</h3>
-              <p className="mt-2 text-muted-foreground">{s.d}</p>
-              <ul className="mt-5 flex-1 space-y-2">
-                {s.f.map((f) => <li key={f} className="flex gap-2 text-sm"><span className="text-whatsapp">✓</span>{f}</li>)}
+              <h3 className="text-2xl font-bold text-[#1a3c2f] mb-4 group-hover:text-[#d4af37] transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-gray-600 mb-8 leading-relaxed">{service.description}</p>
+              <ul className="space-y-4 mt-auto">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3 text-sm text-gray-700">
+                    <CheckIcon className="w-5 h-5 text-[#d4af37] flex-shrink-0" />
+                    {feature}
+                  </li>
+                ))}
               </ul>
-              <a href={wa(`Hi! I'd like to request: ${s.t}`)} target="_blank" rel="noreferrer" className="mt-6 flex items-center justify-center gap-2 rounded-full bg-forest py-3 font-semibold text-background transition hover:bg-gold hover:text-forest">
-                <WaIcon className="h-4 w-4" /> Request this service
-              </a>
+              <div className="mt-10 pt-8 border-t border-[#1a3c2f]/5">
+                <a
+                  className="flex items-center gap-2 text-[#1a3c2f] font-bold text-sm group/link"
+                  href="/services"
+                >
+                  Request this service
+                  <ArrowRightIcon className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+                </a>
+              </div>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="bg-cream px-6 py-24">
-        <Title a="How it" b="Works" sub="Three easy steps and your time is yours again." />
-        <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.n} className="text-center">
-              <div className="font-display text-6xl font-bold text-gold">{s.n}</div>
-              <h3 className="mt-3 text-xl font-semibold text-forest">{s.t}</h3>
-              <p className="mt-2 text-muted-foreground">{s.d}</p>
+function HowItWorks() {
+  return (
+    <section className="py-24 bg-[#fdfaf3]">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            How it <span className="text-[#d4af37]">Works</span>
+          </h2>
+          <p className="text-gray-600">Three simple steps to reclaiming your time.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-12 relative">
+          {/* The line behind the three steps: 1px tall and tinted by bg-[#d4af37]/20. `bg-dashed`
+              is the inert live hook described in Hero above, so it renders solid on both sites. */}
+          <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-dashed bg-[#d4af37]/20 -z-10"></div>
+          {STEPS.map((step) => (
+            <div
+              key={step.number}
+              className="bg-white p-8 rounded-3xl shadow-sm border border-[#1a3c2f]/5 text-center group hover:scale-105 transition-transform"
+            >
+              <div className="w-16 h-16 bg-[#1a3c2f] text-white rounded-2xl flex items-center justify-center font-bold text-2xl mx-auto mb-6 transition-transform group-hover:rotate-12">
+                {step.number}
+              </div>
+              <h3 className="text-xl font-bold text-[#1a3c2f] mb-4">{step.title}</h3>
+              <p className="text-gray-600 text-sm leading-relaxed">{step.description}</p>
             </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="px-6 py-24">
-        <Title a="Frequently Asked" b="Questions" sub="Quick answers about how we work" />
-        <div className="mx-auto max-w-3xl space-y-3">
-          {faqs.map((f, i) => (
-            <div key={f.q} className="rounded-xl border bg-card">
-              <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between p-5 text-left font-semibold text-forest">
-                {f.q}<span className="text-gold">{open === i ? "−" : "+"}</span>
-              </button>
-              {open === i && <p className="px-5 pb-5 text-muted-foreground">{f.a}</p>}
-            </div>
+function Faq() {
+  return (
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            Frequently Asked <span className="text-[#d4af37]">Questions</span>
+          </h2>
+          <p className="text-gray-600 text-lg">Everything you need to know about Dash Delivery</p>
+        </div>
+        <div className="max-w-3xl mx-auto space-y-4">
+          {FAQS.map((faq) => (
+            <details
+              key={faq.question}
+              className="bg-[#fdfaf3] p-6 rounded-xl border border-[#d4af37]/10"
+            >
+              <summary className="font-bold text-[#1a3c2f] cursor-pointer flex justify-between items-center">
+                {faq.question}
+                <ChevronDownIcon className="w-5 h-5 text-[#d4af37] transition-transform" />
+              </summary>
+              <p className="mt-4 text-gray-600">{faq.answer}</p>
+            </details>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="bg-forest px-6 py-20 text-center">
-        <h2 className="font-display text-4xl font-bold text-background">Ready when <span className="text-gold">you are</span></h2>
-        <p className="mt-4 text-background/80">One message and we're on our way.</p>
-        <a href={wa("Hi! I'd like to book a delivery.")} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-whatsapp px-8 py-4 font-semibold text-background">
-          <WaIcon /> Chat on WhatsApp
+function CallToAction() {
+  return (
+    <section className="py-20 bg-[#fdfaf3]">
+      <div className="container mx-auto px-6 text-center">
+        <h2 className="text-4xl font-bold text-[#1a3c2f] mb-6">Need something delivered?</h2>
+        <p className="text-xl text-gray-600 mb-8">Message us directly for immediate assistance</p>
+        <a
+          href={WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#25D366] text-white px-8 py-4 rounded-full hover:bg-[#128C7E] transition-all transform hover:scale-105 active:scale-95 shadow-md font-semibold inline-flex items-center gap-3"
+        >
+          <WaIcon size={24} variant="alt" />
+          Message Us
         </a>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <footer className="bg-forest px-6 py-8 text-center text-sm text-background/60 border-t border-background/10">
-        © {new Date().getFullYear()} Falls Runner · Victoria Falls, Zimbabwe
-      </footer>
-
-      <a href={wa("Hi Falls Runner!")} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="fixed bottom-6 right-6 z-50 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-background shadow-xl">
-        <WaIcon className="h-7 w-7" />
-      </a>
-    </div>
+function HomePage() {
+  return (
+    <SiteChrome padded={false}>
+      <Hero />
+      <Testimonials />
+      <WhyChoose />
+      <Services />
+      <HowItWorks />
+      <Faq />
+      <CallToAction />
+    </SiteChrome>
   );
 }

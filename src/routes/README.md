@@ -1,15 +1,16 @@
 # Routes
 
 TanStack Start uses **file-based routing**: every `.tsx` file in this directory defines a route,
-and the file name _is_ the URL segment. This project has three real pages.
+and the file name _is_ the URL segment. This project has four real pages.
 
-| File                                      | URL                                                                                                  |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `index.tsx`                               | `/`                                                                                                  |
-| `services.tsx`                            | `/services`                                                                                          |
-| `about-us.tsx`                            | `/about-us`                                                                                          |
-| `privacy.tsx`, `terms.tsx`, `contact.tsx` | the footer links — empty shells, matching the live site                                              |
-| `__root.tsx`                              | app shell: `<html>`, meta, fonts, 404 and error screens. Wraps every page; don't remove `<Outlet />` |
+| File                       | URL                                                                                                  |
+| -------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `index.tsx`                | `/`                                                                                                  |
+| `services.tsx`             | `/services`                                                                                          |
+| `about-us.tsx`             | `/about-us`                                                                                          |
+| `contact.tsx`              | `/contact`                                                                                           |
+| `privacy.tsx`, `terms.tsx` | footer links — empty shells, matching the live site                                                  |
+| `__root.tsx`               | app shell: `<html>`, meta, fonts, 404 and error screens. Wraps every page; don't remove `<Outlet />` |
 
 Naming rules worth knowing before adding a route: a dynamic segment is `$id.tsx` (bare `$`, no
 curly braces), an optional one is `{-$category}.tsx`, a splat is `$.tsx` and its param is

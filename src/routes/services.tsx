@@ -33,23 +33,37 @@ export const Route = createFileRoute("/services")({
 });
 
 const OFFERS = [
-  { icon: "🛒", title: "Grocery Delivery", description: "Fresh groceries delivered to your door" },
-  { icon: "✈️", title: "Airport & Pick-Up", description: "Reliable airport transfers and luggage" },
   {
-    icon: "🏦",
+    image: "/images/services/grocery-delivery.jpg",
+    imageAlt: "Fresh produce arranged in a grocery store",
+    title: "Grocery Delivery",
+    description: "Fresh groceries delivered to your door",
+  },
+  {
+    image: "/images/services/airport-transfers.jpg",
+    imageAlt: "Airplane wing above the clouds during a flight",
+    title: "Airport & Pick-Up",
+    description: "Reliable airport transfers and luggage",
+  },
+  {
+    image: "/images/services/bill-errand-runs.jpg",
+    imageAlt: "Bills and payment documents arranged with a calculator",
     title: "Bill & Payment Runs",
     description: "Handle bills and payments efficiently",
   },
-  { icon: "📦", title: "Document Delivery", description: "Secure document and package delivery" },
-  { icon: "💊", title: "Pharmacy & Medical", description: "Urgent medicine and health essentials" },
+  {
+    image: "/images/services/document-package-delivery.jpg",
+    imageAlt: "Packages organized in a delivery warehouse",
+    title: "Document Delivery",
+    description: "Secure document and package delivery",
+  },
+  {
+    image: "/images/services/pharmacy-medical-runs.jpg",
+    imageAlt: "Packaged medicines ready for pharmacy delivery",
+    title: "Pharmacy & Medical",
+    description: "Urgent medicine and health essentials",
+  },
 ];
-
-// On dashdelivery.co.zw the marquee's first half renders the bank and pill icons as
-// U+FFFD while its loop half and the mobile carousel render them correctly. The live
-// page is the reference, so the mangled copy is reproduced for that half only.
-const MARQUEE_FIRST_HALF = OFFERS.map((offer, index) =>
-  index === 2 || index === 4 ? { ...offer, icon: "\uFFFD" } : offer,
-);
 
 const PRICING = [
   {
@@ -107,17 +121,20 @@ const WORKFLOW = [
 
 const EXAMPLES = [
   {
-    icon: "🛒",
+    image: "/images/services/grocery-delivery.jpg",
+    imageAlt: "Customer shopping for groceries at a local store",
     title: "Weekly Groceries",
     description: "Fresh produce and essentials delivered to local families",
   },
   {
-    icon: "✈️",
+    image: "/images/services/airport-transfers.jpg",
+    imageAlt: "Traveller with luggage arriving at an airport terminal",
     title: "Airport Transfers",
     description: "Seamless pickup and drop-off for visitors",
   },
   {
-    icon: "📦",
+    image: "/images/services/document-package-delivery.jpg",
+    imageAlt: "Professional handling business documents and packages",
     title: "Business Documents",
     description: "Important papers delivered securely and on time",
   },
@@ -125,19 +142,22 @@ const EXAMPLES = [
 
 const BUNDLES = [
   {
-    icon: "🏡",
+    image: "/images/bundles/weekly-local-package.jpg",
+    imageAlt: "A grocery bag with fruit and household staples delivered at a home",
     title: "Weekly Local Package",
     description: "Grocery + pharmacy + errands",
     price: "$25/week",
   },
   {
-    icon: "🧳",
+    image: "/images/bundles/tourist-essentials.jpg",
+    imageAlt: "Suitcases in a hotel room, ready for a visitor's stay",
     title: "Tourist Essentials",
     description: "Pre-arrival package setup",
     price: "$50 one-time",
   },
   {
-    icon: "🏢",
+    image: "/images/bundles/business-bulk.jpg",
+    imageAlt: "Courier staff organizing parcels and paperwork in a dispatch workspace",
     title: "Business Bulk",
     description: "Corporate delivery solutions",
     price: "$200/month",
@@ -302,21 +322,29 @@ function Hero() {
 function OfferCard({ offer, className }: { offer: (typeof OFFERS)[number]; className: string }) {
   return (
     <div className={className}>
-      <div className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 hover:border-[#d4af37]/30 group cursor-pointer">
-        <div className="text-5xl mb-4 text-center group-hover:scale-110 transition-transform">
-          {offer.icon}
+      <div className="bg-[#fdfaf3] rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 hover:border-[#d4af37]/30 group cursor-pointer overflow-hidden">
+        <div className="aspect-video w-full overflow-hidden">
+          <img
+            src={offer.image}
+            alt={offer.imageAlt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
-        <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">{offer.title}</h3>
-        <p className="text-gray-600 text-center mb-4">{offer.description}</p>
-        <a
-          href={waLink(`Hi Dash Delivery! I need ${offer.title.toLowerCase()}. Can you help me?`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md flex items-center justify-center gap-2 text-sm"
-        >
-          <WaIcon size={16} />
-          Order {offer.title}
-        </a>
+        <div className="p-8">
+          <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">{offer.title}</h3>
+          <p className="text-gray-600 text-center mb-4">{offer.description}</p>
+          <a
+            href={waLink(`Hi Dash Delivery! I need ${offer.title.toLowerCase()}. Can you help me?`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md flex items-center justify-center gap-2 text-sm"
+          >
+            <WaIcon size={16} />
+            Order {offer.title}
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -325,12 +353,20 @@ function OfferCard({ offer, className }: { offer: (typeof OFFERS)[number]; class
 function OfferMarqueeCard({ offer }: { offer: (typeof OFFERS)[number] }) {
   return (
     <div className="flex-shrink-0 w-80 mx-4">
-      <div className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 hover:border-[#d4af37]/30 group cursor-pointer">
-        <div className="text-5xl mb-4 text-center group-hover:scale-110 transition-transform">
-          {offer.icon}
+      <div className="bg-[#fdfaf3] rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 hover:border-[#d4af37]/30 group cursor-pointer overflow-hidden">
+        <div className="aspect-video w-full overflow-hidden">
+          <img
+            src={offer.image}
+            alt={offer.imageAlt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
-        <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">{offer.title}</h3>
-        <p className="text-gray-600 text-center">{offer.description}</p>
+        <div className="p-8">
+          <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">{offer.title}</h3>
+          <p className="text-gray-600 text-center">{offer.description}</p>
+        </div>
       </div>
     </div>
   );
@@ -378,7 +414,7 @@ function ServicesOffered() {
         <div className="hidden lg:block">
           <div className="relative">
             <div className="flex animate-scroll-x">
-              {MARQUEE_FIRST_HALF.map((offer) => (
+              {OFFERS.map((offer) => (
                 <OfferCard key={offer.title} offer={offer} className="flex-shrink-0 w-80 mx-4" />
               ))}
               {OFFERS.map((offer) => (
@@ -403,23 +439,33 @@ function ServicesOffered() {
                     keeping both variants literal is what preserves the match. */}
                 {[...OFFERS, ...OFFERS].map((offer, i) => (
                   <div key={`${offer.title}-${i}`} className="w-full flex-shrink-0 px-4">
-                    <div className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10">
-                      <div className="text-5xl mb-4 text-center">{offer.icon}</div>
-                      <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">
-                        {offer.title}
-                      </h3>
-                      <p className="text-gray-600 text-center mb-4">{offer.description}</p>
-                      <a
-                        href={waLink(
-                          `Hi Dash Delivery! I need ${offer.title.toLowerCase()}. Can you help me?`,
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-3 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md flex items-center justify-center gap-2"
-                      >
-                        <WaIcon size={16} />
-                        Order {offer.title}
-                      </a>
+                    <div className="bg-[#fdfaf3] rounded-2xl border border-[#d4af37]/10 overflow-hidden">
+                      <div className="aspect-video w-full overflow-hidden">
+                        <img
+                          src={offer.image}
+                          alt={offer.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center"
+                        />
+                      </div>
+                      <div className="p-8">
+                        <h3 className="text-xl font-bold text-[#1a3c2f] mb-3 text-center">
+                          {offer.title}
+                        </h3>
+                        <p className="text-gray-600 text-center mb-4">{offer.description}</p>
+                        <a
+                          href={waLink(
+                            `Hi Dash Delivery! I need ${offer.title.toLowerCase()}. Can you help me?`,
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-3 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md flex items-center justify-center gap-2"
+                        >
+                          <WaIcon size={16} />
+                          Order {offer.title}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -537,17 +583,25 @@ function Examples() {
             See how we help customers every day
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {EXAMPLES.map((example) => (
             <div key={example.title} className="relative group">
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 transform rotate-0 group-hover:rotate-1">
-                <div className="text-4xl mb-4 text-center group-hover:scale-110 transition-transform">
-                  {example.icon}
+              <div className="overflow-hidden bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                <div className="aspect-video w-full overflow-hidden">
+                  <img
+                    src={example.image}
+                    alt={example.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center"
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-[#1a3c2f] mb-2 text-center">
-                  {example.title}
-                </h3>
-                <p className="text-gray-600 text-center">{example.description}</p>
+                <div className="p-8">
+                  <h3 className="text-lg font-bold text-[#1a3c2f] mb-2 text-center">
+                    {example.title}
+                  </h3>
+                  <p className="text-gray-600 text-center">{example.description}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -569,13 +623,19 @@ function Bundles() {
             Save more with our recurring and combined service packages
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {BUNDLES.map((bundle) => (
             <div
               key={bundle.title}
               className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105"
             >
-              <div className="text-4xl mb-4 text-center">{bundle.icon}</div>
+              <img
+                src={bundle.image}
+                alt={bundle.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="mb-6 aspect-video w-full rounded-xl object-cover object-center"
+              />
               <h3 className="text-xl font-bold text-[#1a3c2f] mb-2 text-center">{bundle.title}</h3>
               <p className="text-gray-600 mb-4 text-center">{bundle.description}</p>
               <div className="text-center mb-4">

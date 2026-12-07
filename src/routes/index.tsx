@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 
 import {
   ArrowRightIcon,
@@ -38,7 +39,10 @@ export const Route = createFileRoute("/")({
 type AudienceTag = "Local" | "Tourist" | "Business";
 
 interface Testimonial {
-  icon: string;
+  name: string;
+  subtitle: string;
+  avatar?: string;
+  avatarAlt?: string;
   tag: AudienceTag;
   /** Quote split around `accent`, which renders as a link to /services. */
   before: string;
@@ -47,30 +51,41 @@ interface Testimonial {
 }
 
 interface ServiceOffer {
-  icon: string;
   tag: AudienceTag;
   title: string;
   description: string;
   features: string[];
+  image: string;
+  imageAlt: string;
+  requestServiceName: string;
 }
 
 const TESTIMONIALS: Testimonial[] = [
   {
-    icon: "🦓",
+    name: "Sarah & Mark T.",
+    subtitle: "Lodge Guests, Victoria Falls",
+    avatar: "/images/testimonials/sarah-mark.png",
+    avatarAlt: "Sarah and Mark's authorized profile photograph",
     tag: "Tourist",
     before: "Dash Delivery helped us get ",
     accent: "groceries and essentials",
     after: " right to our lodge — fast and reliable!",
   },
   {
-    icon: "🏡",
+    name: "Marshal Pfidze",
+    subtitle: "Victoria Falls Resident",
+    avatar: "/images/testimonials/tinashe.jpg",
+    avatarAlt: "Marshal Pfidze's authorized profile photograph",
     tag: "Local",
     before: "We save hours every week by letting ",
     accent: "Dash Delivery handle errands",
     after: ". Always on time and professional.",
   },
   {
-    icon: "🏢",
+    name: "Operations Team",
+    subtitle: "Hospitality & Tour Partner",
+    avatar: "/images/testimonials/operations-team.png",
+    avatarAlt: "Authorized portrait of an Operations Team representative",
     tag: "Business",
     before: "Our documents and supplies arrive safely and on time — ",
     accent: "Dash Delivery is our go-to runner",
@@ -103,7 +118,6 @@ const BENEFITS = [
 
 const SERVICES: ServiceOffer[] = [
   {
-    icon: "🛒",
     tag: "Local",
     title: "Grocery Delivery",
     description: "Fresh groceries and household essentials delivered to your door.",
@@ -113,9 +127,11 @@ const SERVICES: ServiceOffer[] = [
       "Same-day delivery available",
       "Special dietary requests accommodated",
     ],
+    image: "/images/services/grocery-delivery.jpg",
+    imageAlt: "Fresh produce arranged in a grocery store",
+    requestServiceName: "Grocery Delivery",
   },
   {
-    icon: "✈️",
     tag: "Tourist",
     title: "Airport & Transfers",
     description:
@@ -126,9 +142,11 @@ const SERVICES: ServiceOffer[] = [
       "Hotel transfers",
       "Flight coordination",
     ],
+    image: "/images/services/airport-transfers.jpg",
+    imageAlt: "Airplane wing above the clouds during a flight",
+    requestServiceName: "Airport Pick-up / Drop-off",
   },
   {
-    icon: "🏦",
     tag: "Local",
     title: "Bill & Errand Runs",
     description: "Handle payments, documents, and essential daily tasks.",
@@ -138,9 +156,11 @@ const SERVICES: ServiceOffer[] = [
       "Document submissions",
       "Package collections",
     ],
+    image: "/images/services/bill-errand-runs.jpg",
+    imageAlt: "Documents and calculator arranged for bill payments",
+    requestServiceName: "Bill & Payment Runs",
   },
   {
-    icon: "📦",
     tag: "Business",
     title: "Document & Package Delivery",
     description: "Secure, fast delivery of important items and documents.",
@@ -150,9 +170,11 @@ const SERVICES: ServiceOffer[] = [
       "Tracking available",
       "Corporate accounts",
     ],
+    image: "/images/services/document-package-delivery.jpg",
+    imageAlt: "Packages organized for secure business delivery",
+    requestServiceName: "Document Delivery",
   },
   {
-    icon: "💊",
     tag: "Local",
     title: "Pharmacy & Medical Runs",
     description: "Prompt pickup of medicines and health essentials.",
@@ -162,9 +184,11 @@ const SERVICES: ServiceOffer[] = [
       "Urgent requests handled",
       "24/7 emergency support",
     ],
+    image: "/images/services/pharmacy-medical-runs.jpg",
+    imageAlt: "Packaged medicines prepared for a pharmacy delivery",
+    requestServiceName: "Pharmacy & Medical Runs",
   },
   {
-    icon: "⭐",
     tag: "Tourist",
     title: "Custom Requests",
     description: "Personalized services tailored to your specific needs.",
@@ -174,6 +198,9 @@ const SERVICES: ServiceOffer[] = [
       "Personalized service",
       "Multi-stop coordination",
     ],
+    image: "/images/services/custom-requests.png",
+    imageAlt: "Customer, courier, and operator coordinating a delivery request",
+    requestServiceName: "Custom Requests",
   },
 ];
 
@@ -307,16 +334,20 @@ function Testimonials() {
           </h2>
           <p className="text-gray-600 text-lg">Real experiences from our valued clients</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
           {TESTIMONIALS.map((testimonial) => (
             <div
               key={testimonial.tag}
-              className="bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all"
+              className="h-full bg-[#fdfaf3] p-8 rounded-2xl border border-[#d4af37]/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-3xl">{testimonial.icon}</span>
-                <span className="text-[#d4af37] font-bold uppercase tracking-widest text-sm">
-                  {testimonial.tag}
+              <div className="flex items-center gap-3 mb-5">
+                <TestimonialAvatar testimonial={testimonial} />
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-[#1a3c2f]">{testimonial.name}</p>
+                  <p className="text-sm text-gray-600">{testimonial.subtitle}</p>
+                </div>
+                <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#8a6f12]">
+                  {testimonial.tag.toUpperCase()}
                 </span>
               </div>
               <p className="text-[#1a3c2f] italic mb-4">
@@ -339,6 +370,33 @@ function Testimonials() {
         </div>
       </div>
     </section>
+  );
+}
+
+function TestimonialAvatar({ testimonial }: { testimonial: Testimonial }) {
+  const [hasError, setHasError] = useState(false);
+
+  if (!testimonial.avatar || hasError) {
+    return (
+      <div
+        role="img"
+        aria-label={`${testimonial.name} avatar placeholder`}
+        className="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#8a6f12] flex items-center justify-center font-semibold shrink-0"
+      >
+        {testimonial.name.charAt(0)}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={testimonial.avatar}
+      alt={testimonial.avatarAlt ?? `${testimonial.name} profile photo`}
+      className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover object-center border-2 border-[#D4AF37]/40 shrink-0"
+      loading="lazy"
+      decoding="async"
+      onError={() => setHasError(true)}
+    />
   );
 }
 
@@ -381,41 +439,51 @@ function Services() {
             exactly what you need.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES.map((service) => (
             <div
               key={service.title}
-              className="group bg-[#fdfaf3] p-10 rounded-[2rem] border border-[#1a3c2f]/5 hover:border-[#d4af37]/30 transition-all duration-500 hover:shadow-2xl flex flex-col h-full relative overflow-hidden"
+              className="group bg-[#fdfaf3] rounded-[2rem] border border-[#1a3c2f]/5 hover:border-[#d4af37]/30 transition-all duration-500 hover:shadow-2xl flex flex-col h-full overflow-hidden"
             >
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#d4af37]/5 rounded-full transition-transform group-hover:scale-150"></div>
-              <div className="mb-8 flex items-center justify-between">
-                <span className="text-5xl">{service.icon}</span>
+              <div className="relative aspect-video overflow-hidden">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${TAG_STYLES[service.tag]}`}
+                  className={`absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border ${TAG_STYLES[service.tag]}`}
                 >
                   {service.tag}
                 </span>
               </div>
-              <h3 className="text-2xl font-bold text-[#1a3c2f] mb-4 group-hover:text-[#d4af37] transition-colors">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 mb-8 leading-relaxed">{service.description}</p>
-              <ul className="space-y-4 mt-auto">
-                {service.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-gray-700">
-                    <CheckIcon className="w-5 h-5 text-[#d4af37] flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10 pt-8 border-t border-[#1a3c2f]/5">
-                <a
-                  className="flex items-center gap-2 text-[#1a3c2f] font-bold text-sm group/link"
-                  href="/services"
-                >
-                  Request this service
-                  <ArrowRightIcon className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
-                </a>
+              <div className="flex flex-1 flex-col p-8">
+                <h3 className="text-2xl font-bold text-[#1a3c2f] mb-4 group-hover:text-[#d4af37] transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-gray-600 mb-8 leading-relaxed">{service.description}</p>
+                <ul className="space-y-4 mt-auto">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-sm text-gray-700">
+                      <CheckIcon className="w-5 h-5 text-[#d4af37] flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-10 pt-8 border-t border-[#1a3c2f]/5">
+                  <Link
+                    className="flex items-center gap-2 text-[#1a3c2f] font-bold text-sm group/link"
+                    to="/order"
+                    search={{ service: service.requestServiceName }}
+                  >
+                    Request this service
+                    <ArrowRightIcon className="w-4 h-4 transition-transform group-hover/link:translate-x-1" />
+                  </Link>
+                </div>
               </div>
             </div>
           ))}

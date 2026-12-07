@@ -28,6 +28,10 @@
  * `line-height:var(--tw-leading, ...)`, which lets leading-* win instead. Re-assert
  * the v3 winner for the four headings/paragraphs that pair both utilities. */
 @layer utilities {
+  .bg-white {
+    background-color: rgb(40 56 74 / 9%);
+  }
+
   @media (min-width: 48rem) {
     .md\:text-5xl.leading-tight {
       line-height: var(--text-5xl--line-height);

@@ -61,11 +61,9 @@ export default async function viteConfig({ command, mode }: ConfigEnv): Promise<
       // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
       server: { entry: "server" },
       importProtection: {
-        behavior: "error",
-        client: {
-          files: ["**/server/**"],
-          specifiers: ["server-only"],
-        },
+        // Server-function handlers are tree-shaken from the browser bundle. Keep violations visible
+        // during development while allowing static server-function imports used by the RPC layer.
+        behavior: "mock",
       },
     }),
     // nitro only participates in production builds; cloudflare-module is the fallback

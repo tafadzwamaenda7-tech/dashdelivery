@@ -17,8 +17,11 @@ export const HELP_LINK = waLink("Hi Dash Delivery! I need help");
 
 export const NAV = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
+  { label: "Our Services", to: "/services" },
   { label: "About Us", to: "/about-us" },
+  { label: "Order Track", to: "/order-track" },
+  { label: "Sign In", to: "/login" },
+  { label: "Contact Us", to: "/contact" },
 ] as const;
 
 // The live site ships two different WhatsApp glyph paths: the one used wherever a
@@ -361,15 +364,12 @@ function Header() {
           </div>
 
           <div className="hidden md:block">
-            <a
-              href={ENQUIRY_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#25D366] hover:bg-[#128C7E] text-white px-4 py-2 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg flex items-center justify-center gap-2"
+            <Link
+              to="/order"
+              className="bg-[#d4af37] hover:bg-[#b99622] text-[#1a3c2f] px-4 py-2 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg flex items-center justify-center gap-2"
             >
-              <WaIcon size={18} />
-              <span className="hidden lg:inline">WhatsApp</span>
-            </a>
+              Book a Delivery
+            </Link>
           </div>
 
           <button
@@ -410,16 +410,22 @@ function Header() {
             </Link>
           ))}
           <div className="pt-4">
+            <Link
+              to="/order"
+              onClick={() => setOpen(false)}
+              className="bg-[#d4af37] hover:bg-[#b99622] text-[#1a3c2f] px-6 py-3 rounded-full font-semibold transition-all duration-200 flex items-center justify-center gap-2 w-full"
+            >
+              Book a Delivery
+            </Link>
             <a
               href={ENQUIRY_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-3 rounded-full font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-lg flex items-center justify-center gap-2 w-full"
+              className="mt-3 border border-white/20 text-white px-6 py-3 rounded-full font-semibold transition-all duration-200 flex items-center justify-center gap-2 w-full"
             >
               <WaIcon size={18} />
-              Get Quote on WhatsApp
+              WhatsApp Us
             </a>
-            <div className="text-xs text-white/70 mt-2 text-center">Response in 5-10 mins</div>
           </div>
         </div>
       </div>
@@ -631,7 +637,7 @@ export function SiteChrome({ children, padded = true }: { children: ReactNode; p
 }
 
 /**
- * Privacy, Terms and Contact are linked from the footer but have no route on dashdelivery.co.zw,
+ * Privacy and Terms are linked from the footer but have no route on dashdelivery.co.zw,
  * which paints the header over an empty body. These shells reproduce that; the copy does not exist.
  */
 export function StaticPage() {

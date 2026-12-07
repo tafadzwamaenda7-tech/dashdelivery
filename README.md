@@ -1,15 +1,15 @@
 # Dash Delivery
 
-Marketing site for [dashdelivery.co.zw](https://dashdelivery.co.zw/): three pages — home,
-services, about us — plus the privacy, terms and contact links the footer points at. There is no
-backend, no database and no checkout. Every order begins as a pre-filled WhatsApp message, so the
-whole app is static content plus one auto-advancing carousel.
+Dash Delivery's marketing site and customer ordering application for
+[dashdelivery.co.zw](https://dashdelivery.co.zw/). It includes customer registration and login,
+delivery orders and tracking, backed by Cloudflare Workers and D1.
 
 ## Stack
 
 | Concern   | Choice                                                                                 |
 | --------- | -------------------------------------------------------------------------------------- |
 | Framework | [TanStack Start](https://tanstack.com/start) (React 19, file-based routes, SSR in dev) |
+| Backend   | Cloudflare Workers with D1 (SQLite) and Drizzle ORM                                    |
 | Styling   | Tailwind CSS v4 through `@tailwindcss/vite`; tokens in `src/styles.css`                |
 | Bundling  | Vite 8, Nitro with the `cloudflare-module` preset on build                             |
 | Tests     | Vitest + Testing Library (jsdom)                                                       |
@@ -23,21 +23,25 @@ You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#in
 git clone <this-repository-url>
 cd dash-delivery
 npm ci
-npm run dev          # http://localhost:8080 (Vite moves to the next free port if that is taken)
+# Copy .dev.vars.example to .dev.vars and set a random SESSION_SECRET of at least 32 characters.
+npm run db:migrate   # Applies migrations to the local D1 database only.
+npm run dev          # Builds and runs the app in Wrangler with the DB binding.
 ```
 
 npm is the package manager; `package-lock.json` is the lockfile of record.
 
-| Script              | What it does                                                |
-| ------------------- | ----------------------------------------------------------- |
-| `npm run dev`       | Dev server with SSR and HMR                                 |
-| `npm run build`     | Production build into `.output/` (Nitro bundle)             |
-| `npm run build:dev` | Same pipeline in development mode — used to debug the build |
-| `npm run preview`   | Serve the last build                                        |
-| `npm test`          | Run the Vitest suite once (`npm run test:watch` to watch)   |
-| `npm run lint`      | ESLint over the repo                                        |
-| `npm run format`    | Prettier `--write` over the repo                            |
-| `npx tsc --noEmit`  | Type check (not part of `build`)                            |
+| Script               | What it does                                                  |
+| -------------------- | ------------------------------------------------------------- |
+| `npm run dev`        | Build and run the Cloudflare Worker locally with D1           |
+| `npm run dev:worker` | Alias for the Wrangler-backed local Worker                    |
+| `npm run dev:vite`   | Vite-only UI development; D1 server functions are unavailable |
+| `npm run build`      | Production build into `.output/` (Nitro bundle)               |
+| `npm run build:dev`  | Same pipeline in development mode — used to debug the build   |
+| `npm run preview`    | Serve the last build                                          |
+| `npm test`           | Run the Vitest suite once (`npm run test:watch` to watch)     |
+| `npm run lint`       | ESLint over the repo                                          |
+| `npm run format`     | Prettier `--write` over the repo                              |
+| `npx tsc --noEmit`   | Type check (not part of `build`)                              |
 
 ## Layout
 

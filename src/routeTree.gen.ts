@@ -11,7 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomerDashboardRouteImport } from './routes/customer-dashboard'
+import { Route as DriverDashboardRouteImport } from './routes/driver-dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OrderRouteImport } from './routes/order'
+import { Route as OrderTrackRouteImport } from './routes/order-track'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -26,9 +32,39 @@ const AboutUsRoute = AboutUsRouteImport.update({
   path: '/about-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerDashboardRoute = CustomerDashboardRouteImport.update({
+  id: '/customer-dashboard',
+  path: '/customer-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverDashboardRoute = DriverDashboardRouteImport.update({
+  id: '/driver-dashboard',
+  path: '/driver-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderRoute = OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderTrackRoute = OrderTrackRouteImport.update({
+  id: '/order-track',
+  path: '/order-track',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -50,7 +86,13 @@ const TermsRoute = TermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/customer-dashboard': typeof CustomerDashboardRoute
+  '/driver-dashboard': typeof DriverDashboardRoute
+  '/login': typeof LoginRoute
+  '/order': typeof OrderRoute
+  '/order-track': typeof OrderTrackRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -58,7 +100,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/customer-dashboard': typeof CustomerDashboardRoute
+  '/driver-dashboard': typeof DriverDashboardRoute
+  '/login': typeof LoginRoute
+  '/order': typeof OrderRoute
+  '/order-track': typeof OrderTrackRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -67,7 +115,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
+  '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
+  '/customer-dashboard': typeof CustomerDashboardRoute
+  '/driver-dashboard': typeof DriverDashboardRoute
+  '/login': typeof LoginRoute
+  '/order': typeof OrderRoute
+  '/order-track': typeof OrderTrackRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
@@ -75,14 +129,43 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about-us' | '/contact' | '/privacy' | '/services' | '/terms'
+    | '/'
+    | '/about-us'
+    | '/admin'
+    | '/contact'
+    | '/customer-dashboard'
+    | '/driver-dashboard'
+    | '/login'
+    | '/order'
+    | '/order-track'
+    | '/privacy'
+    | '/services'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about-us' | '/contact' | '/privacy' | '/services' | '/terms'
+  to:
+    | '/'
+    | '/about-us'
+    | '/admin'
+    | '/contact'
+    | '/customer-dashboard'
+    | '/driver-dashboard'
+    | '/login'
+    | '/order'
+    | '/order-track'
+    | '/privacy'
+    | '/services'
+    | '/terms'
   id:
     | '__root__'
     | '/'
     | '/about-us'
+    | '/admin'
     | '/contact'
+    | '/customer-dashboard'
+    | '/driver-dashboard'
+    | '/login'
+    | '/order'
+    | '/order-track'
     | '/privacy'
     | '/services'
     | '/terms'
@@ -91,7 +174,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutUsRoute: typeof AboutUsRoute
+  AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
+  CustomerDashboardRoute: typeof CustomerDashboardRoute
+  DriverDashboardRoute: typeof DriverDashboardRoute
+  LoginRoute: typeof LoginRoute
+  OrderRoute: typeof OrderRoute
+  OrderTrackRoute: typeof OrderTrackRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
   TermsRoute: typeof TermsRoute
@@ -113,11 +202,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutUsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-dashboard': {
+      id: '/customer-dashboard'
+      path: '/customer-dashboard'
+      fullPath: '/customer-dashboard'
+      preLoaderRoute: typeof CustomerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver-dashboard': {
+      id: '/driver-dashboard'
+      path: '/driver-dashboard'
+      fullPath: '/driver-dashboard'
+      preLoaderRoute: typeof DriverDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order': {
+      id: '/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-track': {
+      id: '/order-track'
+      path: '/order-track'
+      fullPath: '/order-track'
+      preLoaderRoute: typeof OrderTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -147,7 +278,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutUsRoute: AboutUsRoute,
+  AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
+  CustomerDashboardRoute: CustomerDashboardRoute,
+  DriverDashboardRoute: DriverDashboardRoute,
+  LoginRoute: LoginRoute,
+  OrderRoute: OrderRoute,
+  OrderTrackRoute: OrderTrackRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
   TermsRoute: TermsRoute,

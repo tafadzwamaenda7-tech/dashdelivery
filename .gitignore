@@ -33,3 +33,16 @@ dist-ssr
 
 # Screenshots and diff maps produced by tools/parity/capture.sh. Regenerate on demand.
 tools/parity/out/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Private keys
+*.pem
+*.key
+

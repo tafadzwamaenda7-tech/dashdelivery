@@ -1,16 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import {
-  SiteChrome,
-  StrokeIcon,
-  STROKE_ICON_PATHS,
-  WaIcon,
-  WHATSAPP_LINK,
-} from "@/components/site-chrome";
+import { SiteChrome, WaIcon, WHATSAPP_LINK } from "@/components/site-chrome";
 import { pageSeo, SITE_TITLE } from "@/lib/seo";
 
-const TEAM_IMAGE = "/WhatsApp Image 2026-02-04 at 12.15.00.jpeg";
-const TEAM_IMAGE_ALT = "Dash Delivery Team";
+const TEAM_IMAGE = "/images/about/dash-delivery-team.jpg";
+const TEAM_IMAGE_ALT = "Nyasha Chihlaba";
 
 export const Route = createFileRoute("/about-us")({
   head: () => ({
@@ -29,24 +23,28 @@ export const Route = createFileRoute("/about-us")({
 
 const BENEFITS = [
   {
-    icon: STROKE_ICON_PATHS.map,
+    image: "/images/about/local-expertise.jpg",
+    imageAlt: "A local professional meeting customers",
     title: "Local Expertise",
-    description: "We know Victoria Falls inside out",
+    description: "We know Victoria Falls inside out.",
   },
   {
-    icon: STROKE_ICON_PATHS.users,
+    image: "/images/about/personal-reliable.jpg",
+    imageAlt: "A courier preparing a parcel for a customer",
     title: "Personal & Reliable",
-    description: "Every task handled personally",
+    description: "Every task handled personally.",
   },
   {
-    icon: STROKE_ICON_PATHS.bolt,
+    image: "/images/about/fast-efficient.jpg",
+    imageAlt: "Courier operations organising deliveries",
     title: "Fast & Efficient",
-    description: "Quick deliveries for residents and tourists",
+    description: "Quick deliveries for residents and tourists.",
   },
   {
-    icon: STROKE_ICON_PATHS.building,
+    image: "/images/about/community-focused.jpg",
+    imageAlt: "Delivery staff organising local packages",
     title: "Community-Focused",
-    description: "Supporting locals, visitors, and businesses",
+    description: "Supporting locals, visitors, and businesses.",
   },
 ];
 
@@ -77,68 +75,65 @@ const TOURIST_SPOTS = [
   { name: "Craft Markets", detail: "Local shopping & tourist services" },
 ];
 
-/** Delivery zones on the "Delivery Times by Zone" grid; each card carries its own tint classes. */
 const ZONES = [
   {
     label: "Zone 1",
     name: "Core Urban",
-    time: "30-60 min",
+    time: "30–60 min",
     popular: true,
-    card: "bg-[#d4af37]/5 border-[#d4af37]/20",
-    nameClass: "text-[#d4af37]",
-    timeClass: "text-[#d4af37]",
+    image: "/images/about/victoria-falls-town.jpg",
   },
   {
     label: "Zone 2",
     name: "Extended Urban",
-    time: "1-2 hrs",
-    // Zones 2 and 3 carry no tint: dashdelivery.co.zw ships bg-[#d4af37]/3 and
-    // /2 in its markup, but that utility was never compiled, so the cards are
-    // transparent there.
-    card: "border-[#d4af37]/15",
-    nameClass: "text-[#d4af37]/80",
-    timeClass: "text-[#d4af37]/80",
+    time: "1–2 hrs",
+    image: "/images/about/delivery-team-contact.jpg",
   },
   {
     label: "Zone 3",
     name: "Rural Areas",
-    time: "2-3 hrs",
-    card: "border-[#d4af37]/10",
-    nameClass: "text-[#d4af37]/60",
-    timeClass: "text-[#d4af37]/60",
+    time: "2–3 hrs",
+    image: "/images/about/community-focused.jpg",
   },
   {
     label: "Zone 4",
     name: "Tourist Points",
-    time: "45-90 min",
-    card: "bg-[#25D366]/5 border-[#25D366]/20",
-    nameClass: "text-[#25D366]",
-    timeClass: "text-[#25D366]",
+    time: "45–90 min",
+    image: "/images/about/airport-coverage.jpg",
   },
 ];
 
 function Hero() {
   return (
-    <section className="min-h-screen flex items-center bg-[#fdfaf3]">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-[#1a3c2f] mb-6">
-            About <span className="text-[#d4af37]">Us</span>
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-            Dash Delivery makes life easier in Victoria Falls. Every delivery, errand, and task is
-            personally handled by our team who know the city inside out. Whether you&apos;re a
-            local, a visitor, or a business, we ensure your essentials reach you reliably and on
-            time.
-          </p>
-          <div className="flex justify-center">
+    <section className="min-h-[620px] bg-[#fdfaf3] flex items-center">
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <h1 className="text-5xl md:text-6xl xl:text-7xl font-bold text-[#1a3c2f] mb-7">
+              About <span className="text-[#d4af37]">Us</span>
+            </h1>
+            <p className="text-xl text-gray-600 mb-5 leading-relaxed">
+              Dash Delivery makes life easier in Victoria Falls. Every delivery, errand, and task is
+              personally handled by our team who know the city inside out. Whether you&apos;re a
+              local, a visitor, or a business, we ensure your essentials reach you reliably and on
+              time.
+            </p>
+            <p className="text-[#1a3c2f] font-medium mb-8">
+              Local knowledge. Personal care. Reliable delivery.
+            </p>
             <Link
               to="/services"
-              className="bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-xl inline-flex items-center justify-center gap-3"
+              className="bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-xl inline-flex items-center justify-center"
             >
-              <WaIcon size={20} variant="alt" />
               Request a Service
             </Link>
+          </div>
+          <div className="overflow-hidden rounded-3xl shadow-2xl border border-[#d4af37]/20">
+            <img
+              src="/images/about/about-hero.jpg"
+              alt="Dash Delivery couriers with branded motorcycles in Victoria Falls"
+              className="aspect-[4/3] w-full object-cover object-center"
+            />
           </div>
         </div>
       </div>
@@ -150,33 +145,27 @@ function Story() {
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-12 text-center">
-            Our Story &amp; Mission
-          </h2>
-          <div className="bg-[#fdfaf3] p-12 rounded-3xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="order-2 md:order-1">
-                <div className="w-full max-w-sm mx-auto rounded-2xl overflow-hidden border-4 border-[#d4af37]/20">
-                  <img
-                    src={TEAM_IMAGE}
-                    alt={TEAM_IMAGE_ALT}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              </div>
-              <div className="order-1 md:order-2">
-                <h3 className="text-2xl font-bold text-[#1a3c2f] mb-4">Nyasha Chihlaba</h3>
-                <p className="text-gray-700 leading-relaxed">
-                  Victoria Falls needed a reliable, local delivery service. Dash Delivery was
-                  started to help residents get their daily essentials, support local businesses,
-                  and ensure visitors have a smooth, seamless experience. Being locals, we know the
-                  city and its rhythms — which means your deliveries are handled efficiently,
-                  personally, and with care. Our vision is to continue growing while maintaining
-                  this personal touch and supporting everyone in Victoria Falls.
-                </p>
-              </div>
-            </div>
+        <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-12 text-center">
+          Our Story &amp; Mission
+        </h2>
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14 items-center max-w-6xl mx-auto">
+          <div className="overflow-hidden rounded-3xl border-4 border-[#d4af37]/20 shadow-lg">
+            <img
+              src={TEAM_IMAGE}
+              alt={TEAM_IMAGE_ALT}
+              className="aspect-[4/5] w-full object-cover object-center"
+            />
+          </div>
+          <div className="bg-[#fdfaf3] p-8 md:p-10 rounded-3xl border border-[#d4af37]/10">
+            <h3 className="text-2xl md:text-3xl font-bold text-[#1a3c2f] mb-5">Nyasha Chihlaba</h3>
+            <p className="text-gray-700 leading-relaxed text-lg">
+              Victoria Falls needed a reliable, local delivery service. Dash Delivery was started to
+              help residents get their daily essentials, support local businesses, and ensure
+              visitors have a smooth, seamless experience. Being locals, we know the city and its
+              rhythms — which means your deliveries are handled efficiently, personally, and with
+              care. Our vision is to continue growing while maintaining this personal touch and
+              supporting everyone in Victoria Falls.
+            </p>
           </div>
         </div>
       </div>
@@ -188,23 +177,27 @@ function WhyChoose() {
   return (
     <section className="py-20 bg-[#fdfaf3]">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
-            Why Choose <span className="text-[#d4af37]">Dash Delivery</span>?
-          </h2>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-14 text-center">
+          Why Choose <span className="text-[#d4af37]">Dash Delivery</span>?
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {BENEFITS.map((benefit) => (
-            <div
+            <article
               key={benefit.title}
-              className="bg-white p-8 rounded-2xl border border-[#d4af37]/10 hover:shadow-lg transition-all duration-300 hover:scale-105 text-center group"
+              className="overflow-hidden bg-white rounded-2xl border border-[#d4af37]/10 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-              <div className="mb-4 group-hover:scale-110 transition-transform text-[#d4af37]">
-                <StrokeIcon d={benefit.icon} className="w-8 h-8" />
+              <img
+                src={benefit.image}
+                alt={benefit.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="aspect-video w-full object-cover object-center"
+              />
+              <div className="p-6 text-center">
+                <h3 className="text-xl font-bold text-[#1a3c2f] mb-3">{benefit.title}</h3>
+                <p className="text-gray-600">{benefit.description}</p>
               </div>
-              <h3 className="text-xl font-bold text-[#1a3c2f] mb-3">{benefit.title}</h3>
-              <p className="text-gray-600">{benefit.description}</p>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -214,164 +207,126 @@ function WhyChoose() {
 
 function ServiceArea() {
   return (
-    <section className="py-24 bg-[#fdfaf3]">
+    <section className="py-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl md:text-6xl font-bold text-[#1a3c2f] mb-6 tracking-tight">
-              Service Area
-              <span className="block text-3xl md:text-4xl font-normal text-[#d4af37] mt-2">
-                Victoria Falls, Zimbabwe
+        <div className="text-center mb-14">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">Service Area</h2>
+          <p className="text-2xl md:text-3xl font-medium text-[#d4af37] mb-6">
+            Victoria Falls, Zimbabwe
+          </p>
+          <p className="text-lg text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            Comprehensive delivery coverage across Victoria Falls metropolitan area, from commercial
+            districts to luxury accommodations and tourist destinations.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-[2fr_1fr] gap-8 mb-10">
+          <div className="bg-[#fdfaf3] rounded-3xl border border-[#d4af37]/10 p-7 md:p-9">
+            <div className="flex items-start justify-between gap-4 mb-7">
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a3c2f] mb-2">Primary Coverage</h3>
+                <p className="text-gray-600">Core service areas with standard delivery times.</p>
+              </div>
+              <span className="shrink-0 bg-[#d4af37]/20 text-[#1a3c2f] px-4 py-2 rounded-full font-bold text-xs">
+                STANDARD
               </span>
-            </h2>
-            <div className="w-24 h-1 bg-[#d4af37] mx-auto mb-8"></div>
-            <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-              Comprehensive delivery coverage across Victoria Falls metropolitan area, from
-              commercial districts to luxury accommodations and tourist destinations.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8 mb-16">
-            <div className="lg:col-span-2">
-              <div className="bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 p-8 h-full">
-                <div className="flex items-center justify-between mb-8">
-                  <div>
-                    <h3 className="text-2xl font-semibold text-[#1a3c2f] mb-2">Primary Coverage</h3>
-                    <p className="text-gray-600">Core service areas with standard delivery times</p>
-                  </div>
-                  <div className="bg-[#d4af37]/20 text-[#1a3c2f] px-4 py-2 rounded-lg font-medium text-sm border border-[#d4af37]/30">
-                    STANDARD
-                  </div>
-                </div>
-                <div className="grid md:grid-cols-2 gap-6">
-                  {PRIMARY_AREAS.map((area) => (
-                    <div
-                      key={area.name}
-                      className="flex items-start space-x-3 p-4 rounded-lg hover:bg-[#fdfaf3] transition-colors"
-                    >
-                      <div className="w-2 h-2 bg-[#d4af37] rounded-full mt-2 flex-shrink-0"></div>
-                      <div className="flex-1">
-                        <h4 className="font-medium text-[#1a3c2f]">{area.name}</h4>
-                        <p className="text-sm text-gray-500">{area.type}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 p-6">
-              <h3 className="text-lg font-semibold text-[#1a3c2f] mb-4">Coverage Overview</h3>
-              {/* The live page hard-codes these three totals; deriving them from the lists that
-                  are rendered above and below keeps the digits honest when an area is added. */}
-              <div className="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div className="text-2xl font-bold text-[#d4af37]">{PRIMARY_AREAS.length}</div>
-                  <div className="text-sm text-gray-600">Primary Areas</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#d4af37]/70">
-                    {EXTENDED_AREAS.length}
-                  </div>
-                  <div className="text-sm text-gray-600">Extended Areas</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-[#25D366]">{TOURIST_SPOTS.length}</div>
-                  <div className="text-sm text-gray-600">Tourist Points</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            <div className="bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 p-8">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-semibold text-[#1a3c2f]">Extended Coverage</h3>
-                <div className="bg-[#d4af37]/20 text-[#1a3c2f] px-3 py-1 rounded-lg font-medium text-xs border border-[#d4af37]/30">
-                  EXTENDED
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                {EXTENDED_AREAS.map((area) => (
-                  <div
-                    key={area.name}
-                    className="border border-[#d4af37]/15 rounded-lg p-4 hover:border-[#d4af37]/40 transition-colors bg-[#fdfaf3]/50"
-                  >
-                    <h4 className="font-medium text-[#1a3c2f] text-sm mb-1">{area.name}</h4>
-                    <div className="flex items-center space-x-2 text-xs text-gray-500">
-                      <span>{area.distance}</span>
-                      <span>•</span>
-                      <span>{area.direction}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 p-8">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-xl font-semibold text-[#1a3c2f]">Tourist Destinations</h3>
-                <div className="bg-[#25D366]/20 text-[#1a3c2f] px-3 py-1 rounded-lg font-medium text-xs border border-[#25D366]/30">
-                  SPECIALIZED
-                </div>
-              </div>
-              <div className="space-y-3">
-                {TOURIST_SPOTS.map((spot) => (
-                  <div
-                    key={spot.name}
-                    className="flex items-start space-x-3 p-3 rounded-lg hover:bg-[#fdfaf3] transition-colors"
-                  >
-                    <div className="w-1.5 h-1.5 bg-[#25D366] rounded-full mt-2 flex-shrink-0"></div>
-                    <div>
-                      <h4 className="font-medium text-[#1a3c2f] text-sm">{spot.name}</h4>
-                      <p className="text-xs text-gray-500">{spot.detail}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-sm border border-[#d4af37]/10 p-8">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-semibold text-[#1a3c2f] mb-2">Delivery Times by Zone</h3>
-              <p className="text-gray-600">Fast and reliable service across all areas</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              {ZONES.map((zone) => (
-                <div
-                  key={zone.label}
-                  className={`${zone.card} border rounded-xl p-6 text-center transition-all duration-300 hover:shadow-lg hover:scale-105 cursor-pointer group`}
-                >
-                  {zone.popular && (
-                    <div className="bg-[#d4af37] text-white text-xs px-3 py-1 rounded-full font-medium w-fit mx-auto mb-3 transition-all duration-300 group-hover:scale-110 group-hover:shadow-md">
-                      Most Popular
-                    </div>
-                  )}
-                  <div className="text-xs font-medium text-gray-500 mb-2 transition-colors duration-300 group-hover:text-[#1a3c2f]">
-                    {zone.label}
-                  </div>
-                  <div
-                    className={`text-lg font-bold ${zone.nameClass} mb-2 transition-transform duration-300 group-hover:scale-110`}
-                  >
-                    {zone.name}
-                  </div>
-                  <div
-                    className={`text-xl font-bold ${zone.timeClass} transition-transform duration-300 group-hover:scale-105`}
-                  >
-                    {zone.time}
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {PRIMARY_AREAS.map((area) => (
+                <div key={area.name} className="bg-white p-4 rounded-xl border border-[#d4af37]/10">
+                  <h4 className="font-bold text-[#1a3c2f]">{area.name}</h4>
+                  <p className="text-sm text-gray-500 mt-1">{area.type}</p>
                 </div>
               ))}
             </div>
-            <div className="text-center">
-              <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-3 rounded-full font-medium transition-all transform hover:scale-105 shadow-lg"
-              >
-                <WaIcon className="w-5 h-5" variant="alt" />
-                Request Express Service Now
-              </a>
+          </div>
+
+          <div className="bg-[#1a3c2f] text-white rounded-3xl p-7 md:p-9">
+            <h3 className="text-xl font-bold mb-7">Coverage Overview</h3>
+            <div className="grid grid-cols-1 gap-5">
+              <div className="border-b border-white/15 pb-5">
+                <div className="text-5xl font-bold text-[#d4af37]">8</div>
+                <div className="text-sm text-white/75 mt-1">Primary Areas</div>
+              </div>
+              <div className="border-b border-white/15 pb-5">
+                <div className="text-5xl font-bold text-[#d4af37]">4</div>
+                <div className="text-sm text-white/75 mt-1">Extended Areas</div>
+              </div>
+              <div>
+                <div className="text-5xl font-bold text-[#25D366]">6</div>
+                <div className="text-sm text-white/75 mt-1">Tourist Points</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 mb-10">
+          <div className="rounded-3xl bg-[#fdfaf3] border border-[#d4af37]/15 p-7 md:p-8">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-[#1a3c2f]">Extended Coverage</h3>
+              <span className="bg-[#d4af37]/20 text-[#1a3c2f] px-3 py-1.5 rounded-full text-xs font-bold">
+                EXTENDED
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {EXTENDED_AREAS.map((area) => (
+                <div key={area.name} className="border border-[#d4af37]/15 rounded-xl p-4 bg-white">
+                  <h4 className="font-bold text-[#1a3c2f]">{area.name}</h4>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {area.distance} • {area.direction}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-[#fdfaf3] border border-[#25D366]/20 p-7 md:p-8">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-[#1a3c2f]">Tourist Destinations</h3>
+              <span className="bg-[#25D366]/15 text-[#1a3c2f] px-3 py-1.5 rounded-full text-xs font-bold">
+                SPECIALIZED
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {TOURIST_SPOTS.map((spot) => (
+                <div
+                  key={spot.name}
+                  className="border-l-2 border-[#25D366] bg-white p-4 rounded-r-xl"
+                >
+                  <h4 className="font-bold text-[#1a3c2f] text-sm">{spot.name}</h4>
+                  <p className="text-xs text-gray-500 mt-1">{spot.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="overflow-hidden grid lg:grid-cols-[1.15fr_0.85fr] rounded-3xl border border-[#d4af37]/15">
+          <img
+            src="/images/about/tourist-destinations.jpg"
+            alt="Victoria Falls"
+            loading="lazy"
+            className="h-72 lg:h-full w-full object-cover object-center"
+          />
+          <div className="bg-[#1a3c2f] text-white p-8 md:p-10 flex flex-col justify-center">
+            <span className="text-[#d4af37] font-bold text-sm mb-3">SERVICE BASE</span>
+            <h3 className="text-3xl font-bold mb-4">Victoria Falls, Zimbabwe</h3>
+            <p className="text-white/75 leading-relaxed mb-6">
+              Standard coverage, extended routes and specialized tourist destinations are organised
+              around Victoria Falls. Detailed geographic boundaries are confirmed before delivery.
+            </p>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <span>
+                <span className="inline-block w-3 h-3 rounded-full bg-[#d4af37] mr-2"></span>
+                Standard
+              </span>
+              <span>
+                <span className="inline-block w-3 h-3 rounded-full bg-white mr-2"></span>Extended
+              </span>
+              <span>
+                <span className="inline-block w-3 h-3 rounded-full bg-[#25D366] mr-2"></span>
+                Specialized
+              </span>
             </div>
           </div>
         </div>
@@ -380,25 +335,84 @@ function ServiceArea() {
   );
 }
 
-function CallToAction() {
+function DeliveryZones() {
   return (
-    <section className="py-20 bg-gradient-to-r from-[#1a3c2f] to-[#1a3c2f]/80 text-white">
-      <div className="container mx-auto px-6 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Just get in touch</h2>
-          <p className="text-xl mb-8 opacity-90">
-            We&apos;ll handle whatever you need. Simple as that.
-          </p>
+    <section className="py-20 bg-[#fdfaf3]">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1a3c2f] mb-4">
+            Delivery Times by Zone
+          </h2>
+          <p className="text-lg text-gray-600">Fast and reliable service across all areas</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ZONES.map((zone) => (
+            <article
+              key={zone.label}
+              className="relative overflow-hidden rounded-2xl min-h-[300px] text-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
+              <img
+                src={zone.image}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a3c2f] via-[#1a3c2f]/75 to-[#1a3c2f]/20"></div>
+              {zone.popular && (
+                <span className="absolute top-4 right-4 bg-[#d4af37] text-[#1a3c2f] text-xs px-3 py-1.5 rounded-full font-bold">
+                  Most Popular
+                </span>
+              )}
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <p className="text-xs font-bold text-[#d4af37] mb-2">{zone.label}</p>
+                <h3 className="text-xl font-bold mb-2">{zone.name}</h3>
+                <p className="text-2xl font-bold text-white">{zone.time}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="text-center text-sm text-gray-500 mt-5">
+          Estimated ranges only; arrival times are not guaranteed.
+        </p>
+        <div className="text-center mt-8">
           <a
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-xl inline-flex items-center justify-center gap-3"
+            className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white px-7 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-lg"
           >
-            <WaIcon size={20} variant="alt" />
-            Message on WhatsApp
+            <WaIcon className="w-5 h-5" variant="alt" />
+            Request Express Service Now
           </a>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function CallToAction() {
+  return (
+    <section className="relative min-h-[420px] flex items-center overflow-hidden">
+      <img
+        src="/images/about/delivery-team-contact.jpg"
+        alt="A delivery professional ready to help a customer"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-[#1a3c2f]/85"></div>
+      <div className="relative container mx-auto px-6 text-center text-white">
+        <h2 className="text-4xl md:text-5xl font-bold mb-5">Just Get in Touch</h2>
+        <p className="text-xl mb-8 opacity-90">
+          We&apos;ll handle whatever you need. Simple as that.
+        </p>
+        <a
+          href={WHATSAPP_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#25D366] hover:bg-[#128C7E] text-white px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 active:scale-95 shadow-xl inline-flex items-center justify-center gap-3"
+        >
+          <WaIcon size={20} variant="alt" />
+          Message on WhatsApp
+        </a>
       </div>
     </section>
   );
@@ -411,6 +425,7 @@ function AboutPage() {
       <Story />
       <WhyChoose />
       <ServiceArea />
+      <DeliveryZones />
       <CallToAction />
     </SiteChrome>
   );
